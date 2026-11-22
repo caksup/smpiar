@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" width="260" height="320" role="img" aria-label="JagatExam Splash Screen">
+
+  <defs>
+    <style>.stroke_spot_3 { stroke-dasharray: 340; stroke-dashoffset: 340; animation: drawLoop_spot_3 9.20s cubic-bezier(0.37, 0, 0.63, 1) infinite; } @keyframes drawLoop_spot_3 { 0% { stroke-dashoffset: 340; opacity: 0.2; } 50% { stroke-dashoffset: 0; opacity: 1; } 84% { stroke-dashoffset: 0; opacity: 1; } 96% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 340; opacity: 0; } } .shimmer_spot_3 { animation: shimmerSweep_spot_3 3.2s linear infinite; } @keyframes shimmerSweep_spot_3 { 0% { transform: translateX(-160px); } 100% { transform: translateX(480px); } } .globeMeridianA_spot_3 { transform-origin: 60px 60px; animation: globeSpin3D_spot_3 5.6s ease-in-out infinite; } .globeMeridianB_spot_3 { transform-origin: 60px 60px; animation: globeSpin3D_spot_3 5.6s ease-in-out -2.8s infinite; } @keyframes globeSpin3D_spot_3 { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.18); } } .orbitSpin_spot_3 { transform-origin: 60px 60px; animation: orbitRot_spot_3 9s linear infinite; } @keyframes orbitRot_spot_3 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } .nodePulse_spot_3 { animation: pulseNode_spot_3 2.6s ease-in-out infinite; } @keyframes pulseNode_spot_3 { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }</style>
+    <linearGradient id="gMain_spot_3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="gAcc_spot_3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="shimGrad_spot_3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <clipPath id="clip_spot_3"><rect x="6" y="6" width="248" height="308" rx="28" /></clipPath>
+  <!-- Cosmic Splash Frame -->
+  <rect x="6" y="6" width="248" height="308" rx="28" fill="#10B981" fill-opacity="0.06" stroke="#10B981" stroke-opacity="0.45" stroke-width="2" class="stroke_spot_3" />
+  <!-- Cosmic Starfield & Orbital Horizon -->
+  <ellipse cx="130" cy="100" rx="102" ry="28" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="5 4" class="stroke_spot_3" />
+  <circle cx="42" cy="44" r="2.2" fill="#34D399" class="nodePulse_spot_3" />
+  <circle cx="218" cy="54" r="2.6" fill="#10B981" class="nodePulse_spot_3" />
+  <circle cx="48" cy="242" r="2" fill="#34D399" class="nodePulse_spot_3" />
+  <circle cx="212" cy="248" r="2.4" fill="#34D399" class="nodePulse_spot_3" />
+
+  <!-- Large Animated Cosmic/Globe Centerpiece -->
+  <g transform="translate(55, 24) scale(1.25)">
+    
+          <rect x="11" y="11" width="98" height="98" rx="34" fill="#10B981" fill-opacity="0.09"
+            stroke="#10B981" stroke-width="4.680000000000001" stroke-linecap="round" class="stroke_spot_3" />
+        
+            <g>
+              <circle cx="60" cy="60" r="37" fill="#34D399" fill-opacity="0.07"
+                stroke="#10B981" stroke-width="3.016" class="stroke_spot_3" />
+              <!-- 3D Rotating Longitudinal Meridian Ellipses -->
+              <ellipse cx="60" cy="60" rx="22" ry="37" fill="none" stroke="#34D399" stroke-width="2.6" class="globeMeridianA_spot_3" />
+              <ellipse cx="60" cy="60" rx="32" ry="37" fill="none" stroke="#10B981" stroke-width="2.2880000000000003" class="globeMeridianB_spot_3" />
+              <!-- Equator Arc -->
+              <path d="M 23 60 Q 60 72 97 60" fill="none" stroke="#10B981" stroke-width="2.496" class="stroke_spot_3" />
+            </g>
+          
+          <g>
+            <path d="M 50 36 H 60 V 68 C 60 79 52 85 42 85 C 34 85 29 79 29 71 H 39 C 39 74 40.5 75.5 42.5 75.5 C 45.5 75.5 50 73 50 68 V 36 Z"
+              fill="none"
+              stroke="#10B981"
+              stroke-width="3.5360000000000005" stroke-linecap="round" stroke-linejoin="round" class="stroke_spot_3" />
+            <path d="M 65 62 L 74 72 L 92 48" fill="none" stroke="#34D399"
+              stroke-width="5.6160000000000005" stroke-linecap="round" stroke-linejoin="round" class="stroke_spot_3" />
+          </g>
+        
+  </g>
+
+  <!-- Styled Brand Title -->
+  <text x="130" y="216" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8" class="stroke_spot_3">
+    <tspan fill="#0F172A" stroke="none" stroke-width="0">Jagat</tspan><tspan fill="#34D399">Exam</tspan>
+  </text>
+
+  <!-- Subtle Subtitle -->
+  <text x="130" y="238" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="2.3" fill="#34D399">
+    UNIVERSE OF ASSESSMENT
+  </text>
+
+  <!-- Animated Loading / Orbit Progress Bar -->
+  <rect x="68" y="262" width="124" height="5" rx="2.5" fill="#10B981" fill-opacity="0.25" />
+  <rect x="68" y="262" width="84" height="5" rx="2.5" fill="url(#gMain_spot_3)" class="stroke_spot_3" />
+  <circle cx="130" cy="286" r="3" fill="#34D399" class="nodePulse_spot_3" />
+
+  <!-- Steady Continuous Shimmer Sweep -->
+  <g clip-path="url(#clip_spot_3)">
+    <g class="shimmer_spot_3">
+      <polygon points="-100,0 -25,0 -85,320 -160,320" fill="url(#shimGrad_spot_3)" />
+    </g>
+  </g>
+</svg>
