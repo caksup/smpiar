@@ -24,6 +24,7 @@ function keySummary(q){
   if(q.tipe==='pg')return (q.kunci||[])[0]||'-';
   if(q.tipe==='pgk')return (q.kunci||[]).join(', ')||'-';
   if(q.tipe==='kategori')return (q.pernyataan||[]).map(p=>p.k).join('')||'-';
+                if(q.tipe==='uraian')return (q.jawaban||[]).join(' + ')||'-';
 if(q.tipe==='jodoh'){const m=q.kunciJodoh||{};return (q.kiri||[]).map(o=>o.k+'-'+(m[o.k]||'?')).join('; ')||'-';}
   return (q.jawaban||[]).join(' / ')||'-';
 }
@@ -59,7 +60,8 @@ const seenR={};c.kanan.forEach(o=>{if(seenR[o.k])E('Respons '+o.k+' duplikat');s
 lk.forEach(k=>{if(!m[k])E('Premis '+k+' belum punya kunci');else if(rk.indexOf(m[k])<0)E('Kunci '+k+'-'+m[k]+' di luar respons')});
 const used={};Object.keys(m).forEach(k=>{const v=m[k];if(used[v])E('Respons '+v+' dipakai ganda');used[v]=1});
 
-  }else if(c.tipe==='isian'){
+  }else if(c.tipe==='uraian'){if(!c.jawaban.length)E('Uraian: minimal 1 kata kunci rubrik');}
+                    else if(c.tipe==='isian'){
     if(!c.jawaban.length)E('Isian: minimal 1 jawaban diterima');
   }
   if(!c.bahas)W('Tanpa pembahasan');

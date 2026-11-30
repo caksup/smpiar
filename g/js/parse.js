@@ -7,7 +7,8 @@ samples:{
 'Kategori':['1. [tipesoal:kategori] Tentukan untuk setiap pernyataan!','[labelkat:Mendukung;Tidak Mendukung]','* Semua orang ingin cepat dilayani. (B)','* Antrean hanya untuk orang tua. (S)','BAHAS: Pernyataan kedua tidak sesuai.'].join('\n'),
 'Grup':['[grup]','[bc:Hobi Membaca]','Danu 219 halaman, Antok 170, Caca 287.','[/bc]','1. [tipesoal:pg] Siapa membaca paling banyak?','A. Danu','B. Antok','C. Caca','D. Sama','KUNCI: C','2. [tipesoal:isian] Total Danu + Antok = ...','KUNCI: 389 | tiga ratus delapan puluh sembilan','[/grup]'].join('\n'),
 'Isian':['1. [tipesoal:isian] Hasil 12 x 8 = ...','KUNCI: 96 | sembilan puluh enam','SKOR: 2'].join('\n'),
-'Jodoh':['1. [tipesoal:jodoh] Jodohkan jenis tembakan bola basket dengan nilai poinnya!','[labeljodoh:Kolom A (Tembakan);Kolom B (Nilai Poin)]','1. Tembakan hukuman (Free Throw)','2. Lay-up di dalam area garis tiga angka','3. Tembakan dari luar garis melengkung besar','A. 3 Poin','B. 1 Poin','C. 2 Poin','D. 0 Poin (pengecoh)','KUNCI: 1-B, 2-C, 3-A','SKOR: 3','BAHAS: Free throw 1 poin, lay-up 2 poin, tembakan tiga angka 3 poin.'].join('\n')
+'Uraian':['1. [tipesoal:uraian] Jelaskan keputusan wasit saat striker berada di belakang bek terakhir saat bola dioper kepadanya!','KUNCI: offside|bek terakhir|tendangan bebas tidak langsung','SKOR: 3','BAHAS: Posisi offside → tendangan bebas tidak langsung untuk tim bertahan.'].join('\n'),
+                                                        'Jodoh':['1. [tipesoal:jodoh] Jodohkan jenis tembakan bola basket dengan nilai poinnya!','[labeljodoh:Kolom A (Tembakan);Kolom B (Nilai Poin)]','1. Tembakan hukuman (Free Throw)','2. Lay-up di dalam area garis tiga angka','3. Tembakan dari luar garis melengkung besar','A. 3 Poin','B. 1 Poin','C. 2 Poin','D. 0 Poin (pengecoh)','KUNCI: 1-B, 2-C, 3-A','SKOR: 3','BAHAS: Free throw 1 poin, lay-up 2 poin, tembakan tiga angka 3 poin.'].join('\n')
 },
 /* [kind, label, open, close, placeholder, block] ; kind t = ambil samples[open] */
 quick:[
@@ -18,6 +19,7 @@ quick:[
 ['g','[tipesoal:kategori]','[tipesoal:kategori]','','',0],
 ['g','[tipesoal:isian]','[tipesoal:isian]','','',0],
 ['g','[tipesoal:jodoh]','[tipesoal:jodoh]','','',0],
+                                                          ['g','[tipesoal:uraian]','[tipesoal:uraian]','','',0],
 ['g','[labeljodoh]','[labeljodoh:Kolom A;Kolom B]','','',1],
 ['g','[labelkat]','[labelkat:Benar;Salah]','','',1],
 ['g','[opt:A]','[opt:A]\n','[/opt]','',1],
@@ -54,6 +56,7 @@ quick:[
 ['t','Template Kategori','Kategori','','',1],
 ['t','Template Isian','Isian','','',1],
 ['t','Template Jodoh','Jodoh','','',1],
+                                                            ['t','Template Uraian','Uraian','','',1],
 ['t','Template Grup','Grup','','',1]
 ],
 helpHtml(){
@@ -68,7 +71,8 @@ h+=sec('3 · Tipe soal & kunci',tbl(['Tipe','Tag','Kunci','Skor'],[
 ['PGK MCMA','<code>[tipesoal:pgk]</code>','<code>KUNCI: A, C</code>','semua benar = skor; parsial opsional'],
 ['PGK Kategori','<code>[tipesoal:kategori]</code>','<code>(B)</code>/<code>(S)</code> per pernyataan, atau <code>KUNCI: B,S,B</code>','proporsional'],
 ['Isian Singkat','<code>[tipesoal:isian]</code>','<code>KUNCI: 96 | sembilan puluh enam</code>','cocok setelah normalisasi'],
-['Menjodohkan','<code>[tipesoal:jodoh]</code>','<code>KUNCI: 1-B, 2-C, 3-A</code>','parsial opsional via toggle paket']
+['Menjodohkan','<code>[tipesoal:jodoh]</code>','<code>KUNCI: 1-B, 2-C, 3-A</code>','parsial opsional via toggle paket'],
+                                                              ['Uraian','<code>[tipesoal:uraian]</code>','<code>KUNCI: kk1|kk2|kk3</code>','proporsional kata kunci']
 ])+'<p>Alias tipe: <code>bs</code>→kategori, <code>mcma</code>/<code>pgk-mcma</code>→pgk, <code>is</code>/<code>isian-singkat</code>→isian.</p>');
 h+=sec('4 · Tag struktur',tbl(['Tag','Fungsi','Aturan'],[
 ['<code>[grup] … [/grup]</code>','Kelompok soal berbagi satu bacaan','Pembuka & penutup wajib baris sendiri; tidak boleh bersarang'],

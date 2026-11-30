@@ -1,7 +1,7 @@
 /* Parser soal + validator strict. U1: normalisasi angka & kunci kategori tanpa spasi. */
 const Soal=(function(){
-const TYPES={pg:'Pilihan Ganda',pgk:'PGK MCMA',kategori:'PGK Kategori',isian:'Isian Singkat',jodoh:'Menjodohkan'};
-const ALIAS={bs:'kategori',mcma:'pgk',kateg:'kategori','pgk-mcma':'pgk','isian-singkat':'isian',is:'isian',menjodohkan:'jodoh',match:'jodoh',jodoh:'jodoh'};
+const TYPES={pg:'Pilihan Ganda',pgk:'PGK MCMA',kategori:'PGK Kategori',isian:'Isian Singkat',jodoh:'Menjodohkan',uraian:'Uraian'};
+const ALIAS={bs:'kategori',mcma:'pgk',kateg:'kategori','pgk-mcma':'pgk','isian-singkat':'isian',is:'isian',menjodohkan:'jodoh',match:'jodoh',jodoh:'jodoh',essay:'uraian',esai:'uraian',uraian:'uraian'};
 const normType=t=>{t=(t||'').toLowerCase().trim();return ALIAS[t]||t};
 function norm(s){
   let v=String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -32,6 +32,7 @@ function score(q,ans,parsial){
     if(hit===q.kunci.length&&miss===0)s=max;else if(parsial)s=Math.max(0,(hit-miss)/q.kunci.length)*max;}
   else if(q.tipe==='kategori'){const a=ans||{};const n=q.pernyataan.length;const ok=q.pernyataan.filter((p,i)=>a[i]===p.k).length;s=n?ok/n*max:0;}
   else if(q.tipe==='isian'){const v=norm(ans);if(v&&q.jawaban.some(j=>norm(j)===v))s=max}
+else if(q.tipe==='uraian'){const nv=norm(ans);const ks=q.jawaban||[];const hit=ks.filter(k=>nv.includes(norm(k))).length;s=ks.length?hit/ks.length*max:0;}
 else if(q.tipe==='jodoh'){const a=(ans&&typeof ans==='object')?ans:{};const kr=q.kiri||[],kn=q.kunci||{};const n=kr.length;const okc=kr.filter(p=>a[p.k]&&a[p.k]===kn[p.k]).length;if(n){if(okc===n)s=max;else if(parsial)s=okc/n*max}}
   return {s:Math.round(s*1000)/1000,max,full:s>=max-1e-9};
 }
@@ -140,7 +141,8 @@ Object.keys(pairs).forEach(k=>{if(lk.indexOf(k)<0)E(q.line,'Kunci menunjuk premi
 const used={};Object.keys(pairs).forEach(k=>{const v=pairs[k];if(used[v])E(q.line,'Respons '+v+' dipakai lebih dari satu premis');used[v]=1});
 q.labeljodoh=q.labeljodoh||['Kolom A','Kolom B'];
 
-    }else if(q.tipe==='isian'){
+    }else if(q.tipe==='uraian'){q.jawaban=q.kunciRaw.split('|').map(x=>x.trim()).filter(Boolean);if(!q.jawaban.length)E(q.line,'Uraian: KUNCI kata kunci kosong (pisahkan dengan |)');}
+            else if(q.tipe==='isian'){
       q.jawaban=q.kunciRaw.split('|').map(x=>x.trim()).filter(Boolean);
       if(!q.jawaban.length)E(q.line,'Isian: KUNCI kosong (alternatif pakai |)');
     }

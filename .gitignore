@@ -13,3 +13,7 @@ notes/
 notes (1)/
 seed.html
 engine.html
+
+# generator dev (kecuali test)
+*.mjs
+!test.mjs

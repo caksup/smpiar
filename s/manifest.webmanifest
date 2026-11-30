@@ -1,7 +1,6 @@
 {
-  "name": "Siswa Panel | JagatExam",
+  "name": "JagatExam Siswa",
   "short_name": "Siswa",
-  "lang": "id",
   "id": "/jagatexam/s/",
   "start_url": "./",
   "scope": "./",
@@ -11,7 +10,7 @@
   "theme_color": "#15803d",
   "icons": [
     {
-      "src": "../i-siswa.svg",
+      "src": "../icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

@@ -37,8 +37,19 @@ body+='<tr><td>'+(L?'<div class="jd-card'+lcls+'" data-idx="'+i+'" data-side="L"
 h+='<div class="qhint">'+I('info',14)+' Klik kartu kiri lalu kartu kanan untuk memasangkan. Satu respons hanya untuk satu premis.</div><div class="jd-wrap" data-idx="'+i+'"><canvas class="jd-cv"></canvas><table class="jd-tbl"><thead><tr><th>'+esc(jl[0])+'</th><th class="jd-mid">Garis Hubung</th><th>'+esc(jl[1])+'</th></tr></thead><tbody>'+body+'</tbody></table></div>';
 if(review){const m=q.kunciJodoh||{};h+='<div class="rvline tx-ok">Kunci: <b>'+kr.map(o=>esc(o.k+'-'+(m[o.k]||'?'))).join('; ')+'</b></div>';}
 
-  }else{
-    if(review){const ok=Soal.norm(ans)&&(q.jawaban||[]).some(j=>Soal.norm(j)===Soal.norm(ans));
+  }else if(q.tipe==='uraian'){
+if(review){
+const txt=String(ans||'');const nv=Soal.norm(txt);const ks=q.jawaban||[];
+const hit=ks.filter(k=>nv.includes(Soal.norm(k)));
+h+='<div class="rvline '+(ks.length&&hit.length===ks.length?'tx-ok':'tx-err')+'">Jawabanmu:</div><div class="uraian-ans">'+esc(txt||'(kosong)')+'</div>';
+h+='<div class="rvline tx-ok">Kata kunci rubrik: <b>'+ks.map(esc).join(' • ')+'</b></div>';
+h+='<div class="rvline mut">Kata kunci ditemukan: '+hit.length+'/'+ks.length+'</div>';
+}else{
+h+='<textarea class="input qura" rows="6" placeholder="Tulis jawaban uraian (satu kalimat / beberapa paragraf)…">'+esc(ans||'')+'</textarea>';
+}
+}
+                          else{
+                              if(review){const ok=Soal.norm(ans)&&(q.jawaban||[]).some(j=>Soal.norm(j)===Soal.norm(ans));
       h+='<div class="rvline '+(ok?'tx-ok':'tx-err')+'">Jawabanmu: <b>'+esc(ans||'(kosong)')+'</b></div><div class="rvline tx-ok">Kunci: <b>'+(q.jawaban||[]).map(esc).join(' / ')+'</b></div>';
     }else h+='<input class="input qisi" placeholder="Ketik jawaban singkat…" value="'+esc(ans||'')+'" autocomplete="off">';
   }
@@ -120,7 +131,7 @@ function list(container,soal){
     const bs=e.target.closest('.bsbtn');if(bs&&q.tipe==='kategori'){const a=(answers[i]&&typeof answers[i]==='object')?Object.assign({},answers[i]):{};a[bs.dataset.row]=bs.dataset.k;answers[i]=a;render();return;}
     const jd=e.target.closest('.jd-card');if(jd&&q.tipe==='jodoh'){const m=jdClick(jd,q,i,answers[i]);if(m){answers[i]=m;window.__jdQ[i]={q:q,ans:m,review:false};const w=jd.closest('.jd-wrap');if(w)drawJodoh(w,q,m,false)}return;}
   };
-  container.oninput=e=>{const card=e.target.closest('.qcard');if(!card)return;const i=+card.dataset.idx;if(soal[i].tipe==='isian'&&e.target.classList.contains('qisi'))answers[i]=e.target.value;};
+  container.oninput=e=>{const card=e.target.closest('.qcard');if(!card)return;const i=+card.dataset.idx;if((soal[i].tipe==='isian'&&e.target.classList.contains('qisi'))||(soal[i].tipe==='uraian'&&e.target.classList.contains('qura')))answers[i]=e.target.value;};
   render();
 }
 function review(container,soal,ansMap){container.innerHTML=groupHTML(soal,ansMap,true,false);BB.bindZoom(container);soal.forEach((q,i)=>{if(q.tipe==='jodoh'){window.__jdQ[i]={q:q,ans:ansMap?ansMap[q.id||i]:undefined,review:true};const w=container.querySelector('.jd-wrap[data-idx="'+i+'"]');if(w){bindJodoh(container);drawJodoh(w,q,ansMap?ansMap[q.id||i]:undefined,true)}}})}

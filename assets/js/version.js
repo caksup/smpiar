@@ -1,6 +1,6 @@
-const APP_V=135;
+const APP_V=137;
 const TAHAP=7;
-const APP_U='J64';
+const APP_U='J67b';
 const JENIS={
   tka:{label:'Simulasi TKA',icon:'award',warna:'b-pri',timer:true,jendela:false,tenggat:false,ulangan:false},
   uh:{label:'Sumatif Harian',icon:'clock',warna:'b-warn',timer:true,jendela:true,tenggat:false,ulangan:false},

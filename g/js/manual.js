@@ -37,7 +37,7 @@ q.kiri=$$('.mJL').map((t,i)=>({k:String(i+1),t:t.value}));
 q.kanan=$$('.mJR').map((t,i)=>({k:SoalTools.L[i]||String(i+1),t:t.value}));
 const kj={};$$('.mJK').forEach((sel,i)=>{if(sel.value)kj[String(i+1)]=sel.value});q.kunciJodoh=kj;q.kunci=kj;
 q.labeljodoh=[$('#mJLab1').value||'Kolom A',$('#mJLab2').value||'Kolom B'];
-}else q.jawaban=$('#mJaw').value.split('\n').map(x=>x.trim()).filter(Boolean);
+}else if(q.tipe==='uraian'){q.jawaban=($('#mJawU')?$('#mJawU').value:'').split('\n').map(x=>x.trim()).filter(Boolean);}else q.jawaban=$('#mJaw').value.split('\n').map(x=>x.trim()).filter(Boolean);
   };
   const drawDyn=()=>{
     let h='';
@@ -60,8 +60,11 @@ h='<div class="grid2"><label class="field"><span>Label Kolom A (premis)</span><i
 '<button type="button" class="btn ghost" id="mAddJR">'+I('plus',16)+' Respons</button></div>'+
 '<div class="field"><span>Kunci pasangan (premis → respons)</span>'+q.kiri.map((o,i)=>'<div class="mrow"><b class="mkey">'+(i+1)+' →</b><select class="input mJK" style="max-width:120px"><option value="">— pilih —</option>'+q.kanan.map(r=>'<option value="'+r.k+'"'+(kj[String(i+1)]===r.k?' selected':'')+'>'+r.k+'</option>').join('')+'</select></div>').join('')+'</div>';
 
-    }else{
-      h='<label class="field"><span>Jawaban diterima (satu per baris, alternatif)</span><textarea class="input" id="mJaw" rows="3" placeholder="96&#10;sembilan puluh enam">'+esc(q.jawaban.join('\n'))+'</textarea></label>';
+    }else if(q.tipe==='uraian'){
+h='<label class="field"><span>Kata kunci rubrik (satu per baris; skor proporsional terhadap kata kunci yang ditemukan)</span><textarea class="input" id="mJawU" rows="4" placeholder="kata kunci satu&#10;kata kunci dua">'+esc((q.jawaban||[]).join('\n'))+'</textarea></label>';
+}
+                                              else{
+                                                    h='<label class="field"><span>Jawaban diterima (satu per baris, alternatif)</span><textarea class="input" id="mJaw" rows="3" placeholder="96&#10;sembilan puluh enam">'+esc(q.jawaban.join('\n'))+'</textarea></label>';
     }
     $('#mDyn').innerHTML=h;
     $$('.mDelO').forEach(b=>b.onclick=()=>{sync();q.opsi=q.opsi.filter(o=>o.k!==b.dataset.k);q.kunci=q.kunci.filter(k=>k!==b.dataset.k);drawDyn();prev()});
