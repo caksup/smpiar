@@ -1,0 +1,67 @@
+/* JECTKA — gaya BBCode, kartu soal, halaman uji */
+:root{--c-merah:#dc2626;--c-jingga:#ea580c;--c-kuning:#ca8a04;--c-hijau:#16a34a;--c-toska:#0d9488;--c-biru:#2563eb;--c-laut:#0369a1;--c-ungu:#7c3aed;--c-magenta:#c026d3;--c-pink:#db2777;--c-cokelat:#92400e;--c-abu:#64748b;--c-hitam:#0f172a;--c-putih:#f8fafc}
+[data-theme=dark]{--c-merah:#f87171;--c-jingga:#fb923c;--c-kuning:#facc15;--c-hijau:#4ade80;--c-toska:#2dd4bf;--c-biru:#60a5fa;--c-laut:#38bdf8;--c-ungu:#a78bfa;--c-magenta:#e879f9;--c-pink:#f472b6;--c-cokelat:#d97706;--c-abu:#94a3b8;--c-hitam:#e2e8f0;--c-putih:#f8fafc}
+.bb-t{font-size:1.15em;font-weight:800;text-align:center;margin:6px 0}
+.bb-hr{border:none;border-top:1px solid var(--line);margin:10px 0}
+.bb-lt{text-align:left}.bb-rt{text-align:right}.bb-ct{text-align:center}.bb-jt{text-align:justify}
+.bb-list{margin:6px 0;padding-left:20px}
+.bb-img{display:block;border-radius:10px;margin:8px 0;max-width:100%;cursor:zoom-in}
+.bb-tblwrap{overflow-x:auto;margin:8px 0}
+.bb-tbl{border-collapse:collapse;font-size:.95em;min-width:220px}
+.bb-tbl caption{caption-side:top;font-weight:700;font-size:.9em;color:var(--mut);padding-bottom:4px;text-align:left}
+.bb-tbl th,.bb-tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.bb-tbl th{background:var(--bg);font-weight:700}
+.bb-audiowrap{display:block;margin:8px 0}
+.bb-audio{width:100%;max-width:360px;height:38px}
+.bb-bad{color:var(--err);font-size:12px;font-weight:700}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:90dvh;border-radius:10px}
+.bc-box{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:12px;overflow:hidden}
+.bc-box summary{cursor:pointer;padding:10px 12px;font-weight:700;color:var(--pri);display:flex;gap:8px;align-items:center;list-style:none}
+.bc-box summary::-webkit-details-marker{display:none}
+.bc-body{padding:0 12px 12px;font-size:var(--qfs,15px)}
+.grp-head{display:flex;align-items:center;gap:8px;margin:6px 0 8px;color:var(--mut);font-size:12.5px;font-weight:700}
+.qhint{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.qopt .oc{flex:1;min-width:0}
+.qopt .bb-img{max-height:140px;margin:4px 0}
+.kat-tbl td,.kat-tbl th{vertical-align:middle}
+.qactions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.uji-status{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.uchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.uchip.ok{background:var(--okbg);color:var(--ok)}
+.uchip.err{background:var(--errbg);color:var(--err)}
+.uchip.warn{background:var(--warnbg);color:var(--warn)}
+.prob{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;margin-bottom:6px;font-size:13.5px;cursor:pointer;border:1px solid var(--line)}
+.prob.err{background:var(--errbg);border-color:transparent}
+.prob.warn{background:var(--warnbg);border-color:transparent}
+.prob .ln{flex:none;font-weight:800;font-size:11.5px;background:var(--card);border-radius:6px;padding:2px 7px}
+.prob.err .ln{color:var(--err)}.prob.warn .ln{color:var(--warn)}
+.uji-src{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;min-height:260px}
+.json-pre{max-height:420px;overflow:auto;font-size:12px}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.jump-hl{animation:jump 1.2s}
+@keyframes jump{0%{box-shadow:0 0 0 3px var(--warn)}100%{box-shadow:none}}
+
+/*==PEMBv2==*/
+.je-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.je-legend span{display:inline-flex;align-items:center;gap:5px}
+.ld{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.ld.jb{background:var(--ok,#16a34a)}.ld.jx{background:var(--err,#dc2626)}.ld.jk{background:var(--pri,#2563eb)}
+.je-lbl{margin-left:auto;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none}
+.je-lbl.jb{background:var(--okbg,rgba(22,163,74,.16));color:var(--ok,#15803d)}
+.je-lbl.jx{background:var(--errbg,rgba(220,38,38,.16));color:var(--err,#b91c1c)}
+.je-lbl.jk{background:var(--pribg,rgba(37,99,235,.16));color:var(--pri,#1d4ed8)}
+.qopt.rv.ok{background:var(--pribg,rgba(37,99,235,.12));border-color:var(--pri,#2563eb);color:var(--tx)}
+.qopt.rv.ok.sel{background:var(--okbg,rgba(22,163,74,.18));border-color:var(--ok,#16a34a);color:var(--tx)}
+.qopt.rv.bad{background:var(--errbg,rgba(220,38,38,.16));border-color:var(--err,#dc2626);color:var(--tx)}
+.rvline{display:flex;align-items:center;gap:6px;color:var(--tx)}
+.je-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.je-dot.ok{background:var(--ok,#16a34a)}.je-dot.err{background:var(--err,#dc2626)}
+.bahas{background:var(--bg);border:1px solid var(--line);color:var(--tx)}
+.kat-tbl .badge.b-ok{background:var(--okbg,rgba(22,163,74,.16));color:var(--ok,#15803d)}
+.kat-tbl .badge.b-err{background:var(--errbg,rgba(220,38,38,.16));color:var(--err,#b91c1c)}
+@media(max-width:480px){.je-lbl{font-size:9.5px;padding:2px 6px}.je-legend{font-size:10px;gap:8px}}
+
+/* J40 RTL — teks Arab kanan-ke-kiri */
+.bb-rtl{direction:rtl;text-align:right;unicode-bidi:isolate;line-height:1.9}
+.bb-rtl .bb-rtl{unicode-bidi:isolate}

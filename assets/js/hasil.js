@@ -1,0 +1,34 @@
+/* Hasil Ujian: peringkat nilai tertinggi di atas, tabel ringkas + preview */
+async function hasilView(all){
+const s=Sess.get();
+const st=await appSettings();const kkm=+st.kkm||75;
+const ps=await Quota.cached('paket_'+(all?'all':s.id),120000,async()=>{const sn=all?await db.collection('paket').get():await db.collection('paket').where('guruId','==',s.id).get();return sn.docs.map(d=>{const p={id:d.id,...d.data()};if(!p.jenis)p.jenis=p.mode==='latihan'?'latihan':'tka';return p}).sort((a,b)=>(a.judul||'').localeCompare(b.judul||''))});
+$('#view').innerHTML='<h1 class="ptitle">Hasil Ujian</h1><div class="card"><div class="tabs pk-tabs" id="hTabs"><button class="tab on" data-j="semua">Semua</button>'+JENIS_ORDER.map(j=>'<button class="tab" data-j="'+j+'">'+I(jenisInfo(j).icon,14)+' '+jenisInfo(j).label+'</button>').join('')+'</div><div class="hasil-filters" style="margin-top:10px"><select class="input" id="hPaket"><option value="">Semua paket</option>'+ps.map(p=>'<option value="'+p.id+'">'+esc(p.judul)+'</option>').join('')+'</select><input class="input" id="hKelas" placeholder="Filter kelas…"><input class="input" id="hFrom" type="date"><input class="input" id="hTo" type="date"></div><div class="row" style="margin-top:8px"><input class="input srch" id="hQ" placeholder="Cari nama / ID…"><select class="input" id="hSort" style="max-width:200px"><option value="skor">Urut: nilai tertinggi</option><option value="baru">Urut: terbaru</option><option value="nama">Urut: nama</option><option value="cepat">Urut: waktu tercepat</option></select><button class="btn ghost" id="hCsv">'+I('download')+' CSV</button><button class="btn ghost" id="hRefresh">'+I('refresh')+' Segarkan</button></div></div><div class="card"><div class="row spread" style="margin-bottom:8px"><div class="mut" id="hCtx"></div><span class="mut" id="hCount"></span></div><div class="tblwrap"><table class="tbl rk-hasil"><thead><tr><th>No</th><th>Waktu</th><th>Peringkat</th><th>Nama</th><th>Skor</th><th>B/S/K</th><th>Waktu</th><th>Preview</th></tr></thead><tbody id="hBody"></tbody></table></div><div class="row center" style="margin-top:10px"><button class="btn ghost" id="hMore">'+I('down')+' Muat lebih banyak</button></div></div>';
+let rows=null,shown=50,curJ='semua';
+const fetchRows=async()=>{let q=all?db.collection('hasil').orderBy('createdAt','desc'):db.collection('hasil').where('guruId','==',s.id);const sn=await q.limit(500).get();rows=sn.docs.map(d=>{const h={id:d.id,...d.data()};if(!h.jenis)h.jenis=h.mode==='latihan'?'latihan':'tka';return h}).filter(h=>h.siswaId!=='preview')};
+const filt=()=>{const pid=$('#hPaket').value,kf=($('#hKelas').value||'').toLowerCase(),q=($('#hQ').value||'').toLowerCase();const from=$('#hFrom').value?new Date($('#hFrom').value+'T00:00:00').getTime():0;const to=$('#hTo').value?new Date($('#hTo').value+'T23:59:59').getTime():Infinity;return (rows||[]).filter(h=>(!pid||h.paketId===pid)&&(curJ==='semua'||h.jenis===curJ)&&(!kf||(h.kelas||'').toLowerCase().includes(kf))&&(!q||(h.nama||'').toLowerCase().includes(q)||(h.siswaId||'').toLowerCase().includes(q))&&(h.createdAt||0)>=from&&(h.createdAt||0)<=to)};
+const byScore=(a,b)=>{const d=(b.skor||0)-(a.skor||0);if(d)return d;const t=(a.detik||0)-(b.detik||0);if(t)return t;return (a.createdAt||0)-(b.createdAt||0)};
+const sortRows=r=>{const m=$('#hSort').value,a=r.slice();if(m==='baru')return a.sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));if(m==='nama')return a.sort((x,y)=>String(x.nama||'').localeCompare(String(y.nama||'')));if(m==='cepat')return a.sort((x,y)=>(x.detik||0)-(y.detik||0));return a.sort(byScore)};
+const draw=()=>{
+const r=filt();
+const ranked=r.slice().sort(byScore);const rank={};ranked.forEach((h,i)=>rank[h.id]=i+1);
+const view=sortRows(r).slice(0,shown);
+const pid=$('#hPaket').value,kf=$('#hKelas').value.trim();
+const pj=ps.find(p=>p.id===pid);
+$('#hCtx').innerHTML='Kelas: <b>'+esc(kf||'semua')+'</b> • Paket: <b>'+esc(pj?pj.judul:'semua')+'</b> • Jenis: <b>'+(curJ==='semua'?'semua':jenisInfo(curJ).label)+'</b>';
+$('#hCount').textContent=r.length+' hasil • KKTP '+kkm;
+$('#hMore').disabled=view.length>=r.length;$('#hMore').innerHTML=view.length>=r.length?I('check')+' Semua termuat':I('down')+' Muat lebih banyak';
+$('#hBody').innerHTML=view.length?view.map((h,i)=>{const rk=rank[h.id],bc=rk<=3?'b-ok':(rk<=10?'b-pri':'');
+return '<tr><td>'+(i+1)+'</td><td>'+tgl(h.createdAt||0)+'</td><td><span class="badge '+bc+'">'+rk+'</span></td><td><b>'+esc(h.nama||'')+'</b><div class="mut mono rk-sub">'+esc(h.siswaId||'')+' • '+esc(h.kelas||'-')+'</div>'+(pid?'':'<div class="mut rk-sub">'+esc(h.judul||'')+' • '+jenisInfo(h.jenis).label+'</div>')+'</td><td><b class="'+((h.skor||0)>=kkm?'tx-ok':'tx-err')+'">'+(h.skor||0)+'</b></td><td>'+(h.benar||0)+'/'+(h.salah||0)+'/'+(h.kosong||0)+'</td><td>'+clock(h.detik||0)+'</td><td><button class="btn ghost" data-id="'+h.id+'" title="Preview soal + jawaban">'+I('eye',16)+'</button></td></tr>'}).join(''):'<tr><td colspan="8" class="empty">Belum ada hasil.</td></tr>';
+$$('#hBody button').forEach(b=>b.onclick=()=>lihatHasil(b.dataset.id,'#/hasil'))};
+const reload=async()=>{shown=50;await fetchRows();draw()};
+$$('#hTabs .tab').forEach(b=>b.onclick=()=>{$$('#hTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');curJ=b.dataset.j;shown=50;draw()});
+$('#hPaket').onchange=()=>{shown=50;draw()};$('#hSort').onchange=()=>{shown=50;draw()};
+['hKelas','hQ'].forEach(id=>document.getElementById(id).oninput=debounce(()=>{shown=50;draw()},200));
+['hFrom','hTo'].forEach(id=>document.getElementById(id).onchange=()=>{shown=50;draw()});
+$('#hMore').onclick=()=>{shown+=50;draw()};$('#hRefresh').onclick=reload;
+$('#hCsv').onclick=()=>{const r=filt();const ranked=r.slice().sort(byScore);const rank={};ranked.forEach((h,i)=>rank[h.id]=i+1);
+const csv=['Peringkat;Waktu;Nama;ID;Kelas;Paket;Jenis;Mode;Skor;Benar;Salah;Kosong;Detik;Tab'].concat(sortRows(r).map(h=>[rank[h.id],new Date(h.createdAt||0).toLocaleString('id-ID'),h.nama,h.siswaId,h.kelas,h.judul,jenisInfo(h.jenis).label,h.mode,h.skor,h.benar,h.salah,h.kosong,h.detik,h.tabCount||0].map(x=>String(x??'').replace(/;/g,',')).join(';'))).join('\n');
+download('hasil-jagatexam.csv',csv,'text/csv')};
+await reload()}
+async function lihatHasil(hid,back){const d=await db.collection('hasil').doc(hid).get();if(!d.exists)return toast('Data hasil tidak ada','err');const h=d.data(),s=Sess.get();if(s.role==='siswa'&&h.siswaId!==s.id)return toast('Bukan milikmu','err');const soal=await Snap.forHasil(h);let paket={id:h.paketId,judul:h.judul,mapel:h.mapel,mapelNama:h.mapelNama||'',mode:h.mode,jenis:h.jenis||'tka',bahas:true,durasi:0};if(s.role==='siswa'){try{const pd=await db.collection('paket').doc(h.paketId).get();if(pd.exists){const pdt=pd.data();paket.bahas=pdt.bahas!==false;paket.durasi=pdt.durasi||30;paket.jenis=pdt.jenis||paket.jenis}}catch(e){paket.bahas=false}}Exam.result(h,paket,soal,{back,allowReview:true})}

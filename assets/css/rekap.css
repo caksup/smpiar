@@ -1,0 +1,65 @@
+/* JECTKA U5 — rekap & raport */
+.rk-tabs{margin-bottom:10px}
+.rk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rk-tbl{border-collapse:collapse;font-size:12px;min-width:100%}
+.rk-tbl th,.rk-tbl td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.rk-tbl thead th{background:var(--bg);font-size:11px;position:sticky;top:0;z-index:2}
+.rk-tbl .rk-stick{position:sticky;left:0;background:var(--card);text-align:left;z-index:3;min-width:130px}
+.rk-tbl thead .rk-stick{z-index:4}
+.rk-tbl tfoot td{background:var(--bg);font-weight:700}
+.rk-sub{font-size:9px;font-weight:400}
+.rk-ok{color:#15803d;background:#dcfce7}
+.rk-no{color:#b91c1c;background:#fee2e2}
+.rk-na{color:var(--mut)}
+.rk-man{background:#fffbeb}
+.rk-in,.rk-in2{width:64px;padding:4px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font-size:12px}
+.rk-big{font-size:34px;font-weight:900;line-height:1.1}
+#rkPrint{display:none}
+@media print{
+body.rk-printing>*{display:none !important}
+body.rk-printing>#rkPrint{display:block !important}
+#rkPrint{font-family:Georgia,'Times New Roman',serif;color:#000;padding:0;font-size:12px}
+#rkPrint .rk-ph{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}
+#rkPrint .rk-ph h1{font-size:18px;margin:0 0 4px}
+#rkPrint h2{font-size:15px;margin:10px 0}
+#rkPrint h3{font-size:13px;margin:12px 0 4px}
+#rkPrint table{width:100%;border-collapse:collapse;margin-bottom:8px}
+#rkPrint th,#rkPrint td{border:1px solid #000;padding:4px 6px;font-size:11px}
+#rkPrint th{background:#eee}
+#rkPrint .rk-id td{border:none;padding:2px 4px}
+#rkPrint .rk-fin{margin:10px 0;font-size:13px}
+#rkPrint .rk-cat{border:1px solid #000;padding:8px;min-height:60px}
+#rkPrint .rk-sign{margin-top:24px;text-align:right;font-size:12px}
+}
+
+                     /*==RANK==*/
+                     .rk-hasil td{vertical-align:top}
+                     .rk-hasil .rk-sub{font-size:11px;line-height:1.35}
+                     .rk-rank{margin-right:4px}
+                     .rk-sum .rk-top{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+                     .rk-sum .rk-top .chip{background:var(--pribg);border-color:transparent;color:var(--pri)}
+                     .rk-rem{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--errbg);padding:8px 10px}
+                     .rk-rem summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--err);display:flex;align-items:center;gap:6px;list-style:none}
+                     .rk-rem summary::-webkit-details-marker{display:none}
+                     .rk-rem summary::after{content:'▾';margin-left:auto;transition:.15s}
+                     .rk-rem[open] summary::after{transform:rotate(180deg)}
+                     .rk-rembody{margin-top:8px}
+                     .rk-remrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+                     .rk-remrow:first-child{border-top:none}
+                     
+  /*==RANK2==*/
+  .rk-sum .row.spread{align-items:flex-start}
+  #rkWa{padding:6px 10px;font-size:12px}
+  .rk-barlab{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mut);margin:10px 0 4px}
+  .rk-barlab b{color:var(--tx);font-size:11.5px;text-align:right}
+  .rk-bar2{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+  .rk-bar2 i{display:block;height:100%}
+  .rk-bar2 i.ok{background:var(--ok)}
+  .rk-bar2 i.no{background:var(--err)}
+  .rk-bar2 i.na{background:var(--line)}
+  .rk-att{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--warnbg);padding:8px 10px}
+  .rk-att summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--warn);display:flex;align-items:center;gap:6px;list-style:none}
+  .rk-att summary::-webkit-details-marker{display:none}
+  .rk-att summary::after{content:'▾';margin-left:auto;transition:.15s}
+  .rk-att[open] summary::after{transform:rotate(180deg)}
+  

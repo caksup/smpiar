@@ -1,0 +1,22 @@
+/*==BRAND==*/
+#jeSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .3s}
+#jeSplash.out{opacity:0;pointer-events:none}
+.jsp-in{text-align:center;padding:24px;max-width:340px}
+.jsp-logos{display:flex;gap:18px;justify-content:center;align-items:center;margin-bottom:18px}
+.jsp-logo{width:84px;height:84px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:var(--mut);overflow:hidden;box-shadow:var(--sh)}
+.jsp-logo img{width:100%;height:100%;object-fit:contain}
+.jsp-nama{font-size:20px;font-weight:800;color:var(--tx);line-height:1.25}
+.jsp-tag{font-size:13px;color:var(--mut);margin-top:4px}
+.jsp-bar{height:4px;width:140px;margin:18px auto 0;border-radius:99px;background:var(--line);overflow:hidden}
+.jsp-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--pri);animation:jspMove 1.1s ease-in-out infinite}
+@keyframes jspMove{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.jb-logo{width:26px;height:26px;border-radius:7px;object-fit:contain;flex:none}
+.authlogo .jb-logos{display:flex;gap:14px;justify-content:center;margin-bottom:10px}
+.authlogo .jb-logo{width:64px;height:64px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--mut);font-size:15px;overflow:hidden}
+.authlogo .jb-logo img{width:100%;height:100%;object-fit:contain}
+.jb-nama{font-size:16px;font-weight:800;color:var(--tx)}
+.jb-tag{font-size:12.5px;color:var(--mut)}
+.jb-foot{margin-top:14px;font-size:11.5px;text-align:center}
+.jb-prev{display:flex;gap:12px;align-items:center;margin:8px 0}
+.jb-prev .jb-logo{width:56px;height:56px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:10px;font-weight:800;color:var(--mut)}
+.jb-prev .jb-logo img{width:100%;height:100%;object-fit:contain}

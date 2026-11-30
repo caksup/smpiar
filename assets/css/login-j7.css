@@ -1,0 +1,33 @@
+/* JagatExam login restructure — 13 items */
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px;padding:12px 0}
+.login-logo{max-width:80px;max-height:80px;display:flex;align-items:center;justify-content:center}
+.login-logo img,.login-logo svg{max-width:100%;max-height:80px;object-fit:contain}
+.login-nama{font-size:18px;font-weight:700;margin:4px 0 0}
+.login-slogan{font-size:12px;opacity:.7;margin:0}
+.login-ujian{font-size:14px;font-weight:700;margin:2px 0 0;opacity:.9}
+.login-ta{font-size:11px;opacity:.6;margin:2px 0 8px}
+.login-sep{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:8px 0;width:100%}
+.login-status{display:flex;align-items:center;gap:6px;font-size:11px;opacity:.8;margin:4px 0 12px}
+.login-status .dot{width:8px;height:8px;border-radius:50%;background:var(--err);animation:pulse 2s infinite}
+.login-status.online .dot{background:var(--ok)}
+.login-note{background:var(--pribg);border:1px solid var(--pri);border-radius:var(--rad);padding:10px 12px;margin:12px 0 0;font-size:12px;line-height:1.5}
+.login-note .note-icon{display:inline-block;margin-right:6px;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* J13-LOGIN-SPA */
+body.noauth .topbar,body.noauth header.topbar,body.noauth .bottomnav,body.noauth nav.bottomnav,body.noauth #bnav{display:none!important}
+body.noauth #app{display:block!important;height:auto!important;min-height:100vh;overflow:visible!important}
+body.noauth #view,body.noauth main.view,body.noauth main#view{padding:0!important;max-width:none!important;overflow:visible!important}
+.auth{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 16px;overflow:auto}
+.auth::before{content:'';position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(620px 440px at 14% 8%,rgba(21,128,61,.20),transparent 60%),radial-gradient(540px 420px at 86% 16%,rgba(37,99,235,.14),transparent 55%),radial-gradient(600px 460px at 50% 104%,rgba(219,39,119,.12),transparent 60%);animation:authDrift 16s ease-in-out infinite alternate}
+[data-theme=dark] .auth::before{background:radial-gradient(620px 440px at 14% 8%,rgba(52,211,153,.16),transparent 60%),radial-gradient(540px 420px at 86% 16%,rgba(96,165,250,.12),transparent 55%),radial-gradient(600px 460px at 50% 104%,rgba(244,114,182,.10),transparent 60%)}
+@keyframes authDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.07)}}
+.authcard{position:relative;z-index:1;width:100%;max-width:460px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(8,20,14,.16);padding:26px 22px;animation:authIn .5s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark] .authcard{box-shadow:0 12px 40px rgba(0,0,0,.5)}
+@keyframes authIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.auth .login-brand{gap:6px}
+.auth .backlink{position:relative;z-index:1}
+@media(min-width:900px){.auth{padding:48px 24px}.authcard{max-width:480px;padding:34px}}
+.auth::-webkit-scrollbar{width:10px}
+.auth::-webkit-scrollbar-track{background:var(--bg)}
+.auth::-webkit-scrollbar-thumb{background:var(--pri);border-radius:6px}

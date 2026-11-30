@@ -1,0 +1,46 @@
+/* JagatExam DASHX J14 — lapisan dashboard. Tidak menyentuh #app/grid global. */
+      .dx-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:18px;margin-bottom:14px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0b5c2c,#15803d 45%,#1f9d55 72%,#2563eb 135%);color:#fff;box-shadow:0 10px 30px rgba(11,92,44,.28);animation:dxIn .45s cubic-bezier(.2,.8,.2,1) both}
+      .dx-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(420px 160px at 85% -20%,rgba(219,39,119,.35),transparent 60%),radial-gradient(300px 140px at 10% 120%,rgba(34,197,94,.4),transparent 60%);pointer-events:none}
+      .dx-hero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);opacity:.5;pointer-events:none}
+      .dx-hero-l{display:flex;flex-direction:column;gap:2px;position:relative;z-index:1;min-width:0}
+      .dx-greet{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;font-weight:700}
+      .dx-name{font-size:22px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .dx-role{font-size:12px;opacity:.9}
+      .dx-hero-r{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+      .dx-clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px}
+      .dx-refresh{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;transition:.25s}
+      .dx-refresh:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
+      .dx-ins{margin-bottom:14px}
+      .dx-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+      @media(min-width:900px){.dx-tiles{grid-template-columns:repeat(4,1fr)}}
+      .dx-tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden;animation:dxIn .45s cubic-bezier(.2,.8,.2,1) both}
+      .dx-tile:nth-child(2){animation-delay:.06s}.dx-tile:nth-child(3){animation-delay:.12s}.dx-tile:nth-child(4){animation-delay:.18s}
+      .dx-tile b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px}
+      .dx-tile span{font-size:11.5px;color:var(--mut)}
+      .dx-tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+      .dx-tile.t1::before{background:#15803d}.dx-tile.t2::before{background:#2563eb}.dx-tile.t3::before{background:#d97706}.dx-tile.t4::before{background:#db2777}
+      .dx-tile.t1 b{color:#15803d}.dx-tile.t2 b{color:#2563eb}.dx-tile.t3 b{color:#d97706}
+      [data-theme=dark] .dx-tile.t1 b{color:#34d399}[data-theme=dark] .dx-tile.t2 b{color:#60a5fa}[data-theme=dark] .dx-tile.t3 b{color:#fbbf24}
+      .dx-sparkbox{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+      .dx-sparklbl{font-size:11px;color:var(--mut);font-weight:700}
+      .dx-spark{width:100%;height:44px;display:block}
+      .dx-line{fill:none;stroke:#db2777;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .dx-area{fill:rgba(219,39,119,.14)}
+      .dx-dot{fill:#db2777}
+      .dx-dot.last{fill:#15803d;stroke:#fff;stroke-width:1.5}
+      .dx-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      .dx-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--tx);transition:.16s}
+      .dx-chip:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-2px)}
+      .dx-err{padding:12px 14px;border-radius:12px;background:var(--errbg,#fde8e8);color:var(--err,#dc2626);font-size:13px;display:flex;gap:8px;align-items:center}
+      @media(max-width:899px){
+      .dx-acts{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+      .dx-acts::-webkit-scrollbar{height:6px}
+      .dx-acts::-webkit-scrollbar-track{background:transparent}
+      .dx-acts::-webkit-scrollbar-thumb{background:var(--pri);border-radius:3px}
+      .dx-name{font-size:18px}
+      .dx-clock{font-size:15px;padding:5px 10px}
+      }
+      @keyframes dxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      
+.dx-date{font-size:12px;font-weight:600;opacity:.95;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:600px){.dx-date{display:none}}

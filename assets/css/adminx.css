@@ -1,0 +1,8 @@
+/* JagatExam ADMINX J19 — identitas developer untuk panel admin */
+    .adx-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0b5c2c,#22c55e);color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
+    .adx-mark.sm{width:26px;height:26px;font-size:11px;border-radius:8px}
+    .adx-letter{display:flex;align-items:center;gap:12px;padding:6px 2px}
+    .adx-letter-t{display:flex;flex-direction:column;min-width:0}
+    .adx-letter-t b{font-size:16px;font-weight:800;letter-spacing:-.2px}
+    .adx-letter-t span{font-size:12px;color:var(--mut)}
+    

@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.DS_Store
+.env
+.cache/
+dist/
+_dev/
+_arsip/
+*.bak
+*.save
+*~
+notes/
+notes (1)/
+seed.html
+engine.html
